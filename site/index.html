@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cemetery of Abandoned Ideas</title>
+<meta name="description" content="Ten terrible ideas are buried on this hill. Give each one ten more seconds.">
+<link rel="canonical" href="https://dead-ideas.dcysetiawan.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#25304f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Cemetery of Abandoned Ideas">
+<meta property="og:description" content="Ten terrible ideas are buried on this hill. Give each one ten more seconds.">
+<meta property="og:url" content="https://dead-ideas.dcysetiawan.com/">
+<meta property="og:image" content="https://dead-ideas.dcysetiawan.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js" crossorigin>
+<link rel="modulepreload" href="js/land.js"><link rel="modulepreload" href="js/ideas.js"><link rel="modulepreload" href="js/mat.js"><link rel="modulepreload" href="js/audio.js">
+</head>
+<body class="intro opening">
+<canvas id="view" aria-label="A small foggy cemetery hill in 3D. Use The dead for a list of every grave."></canvas>
+
+<div id="load">
+  <svg viewBox="0 0 300 236" aria-hidden="true">
+    <defs><clipPath id="slab"><path d="M8 130H292V196Q292 232 256 232H44Q8 232 8 196Z"/></clipPath></defs>
+    <g id="heap"><path d="M-46 1Q-30-16-20-30T2-44Q14-42 22-26T48 1Z" fill="#8f6a68"/><circle cx="-12" cy="-22" r="4" fill="#a98280"/><circle cx="14" cy="-12" r="5" fill="#a98280"/><path d="M8-46q10-8 12 0t-10 6z" fill="#c4705a"/></g>
+    <g clip-path="url(#slab)">
+      <path d="M0 130H300V236H0Z" fill="#8f6a68"/><path d="M0 166Q70 156 150 168T300 160V236H0Z" fill="#74505f"/><path d="M0 204Q90 194 170 206T300 198V236H0Z" fill="#584560"/>
+      <g fill="#e9dfd0"><path d="M36 178l24 9" stroke="#e9dfd0" stroke-width="6"/><circle cx="34" cy="174" r="5"/><circle cx="33" cy="181" r="5"/><circle cx="62" cy="184" r="5"/><circle cx="60" cy="191" r="5"/></g>
+      <g transform="translate(246 184)"><circle r="21" fill="#ffc27a"/><path d="M-13 17q1-26 13-26t13 26z" fill="#4a3f55"/><circle cx="0" cy="-1" r="4" fill="#f08c8c"/><circle cx="-5" cy="-6" r="1.8" fill="#fffaf2"/><circle cx="5" cy="-6" r="1.8" fill="#fffaf2"/></g>
+      <rect id="pit" x="100" y="126" width="84" height="6" fill="#241d30"/>
+      <g id="coffin"><rect x="92" y="207" width="100" height="26" rx="5" fill="#9a6b52"/><rect x="89" y="203" width="106" height="8" rx="4" fill="#b98763"/></g>
+      <path d="M0 126H100V138H0ZM184 126H300V138H184Z" fill="#6d8f80"/>
+    </g>
+    <g id="digger"><g id="keeper">
+      <path d="M118 131Q112 66 140 64T163 131q-6 4-11 0t-11 0-11 0-12 0z" fill="#f3eefb"/>
+      <path d="M126 66l-1-24 26-4 3 24z" fill="#3b3f66"/><path d="M116 69l46-8" stroke="#3b3f66" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="136" cy="85" r="8" fill="#fff"/><circle cx="152" cy="84" r="8" fill="#fff"/><circle cx="139" cy="88" r="4" fill="#1d1830"/><circle cx="154" cy="87" r="4" fill="#1d1830"/><ellipse cx="146" cy="100" rx="4" ry="5" fill="#7c3d42"/>
+    </g>
+    <g id="shovel"><path d="M170 76V118" stroke="#b98763" stroke-width="5" stroke-linecap="round"/><path d="M162 75H178" stroke="#b98763" stroke-width="6" stroke-linecap="round"/><path d="M161 112h18v12q-9 12-18 0z" fill="#a9b0c8"/></g>
+    <g fill="#a98280"><circle class="clod" cx="172" cy="112" r="5"/><circle class="clod" cx="168" cy="114" r="3.5"/><circle class="clod" cx="175" cy="115" r="4"/></g></g>
+  </svg>
+  <p id="loadText" role="status">Digging</p>
+  <button id="reload" class="big" hidden>Try again</button>
+</div>
+<script src="js/loader.js"></script>
+
+<section id="intro">
+  <h1><span>The Cemetery </span><span>of Abandoned </span><span>Ideas</span></h1>
+  <p id="pitch">Ten terrible ideas are buried on this hill. Dig one up and it gets ten more seconds to be terrible.</p>
+  <button id="go" class="big">Enter the cemetery</button>
+</section>
+
+<nav id="top">
+  <button id="count" disabled>0 of 10 revived</button>
+  <span></span>
+  <button id="openList">The dead</button>
+  <button id="openBury">Bury an idea</button>
+  <button id="sound" aria-pressed="true">Sound on</button>
+</nav>
+
+<div id="tag" hidden></div><div id="say" hidden></div><div id="gusSay" role="status" hidden></div>
+
+<article id="card" aria-live="polite" hidden>
+  <button id="close" aria-label="Back to the hill">Back</button>
+  <p id="cWhere"></p>
+  <h2 id="cName"></h2>
+  <p id="cDates"></p>
+  <p id="cAgain" hidden></p>
+  <p id="cWords"></p>
+  <dl><div><dt>Cause of death</dt><dd id="cCause"></dd></div><div><dt>Record</dt><dd id="cCount"></dd></div></dl>
+  <button id="revive" class="big"></button>
+  <button id="wakeAll" class="big" hidden>Wake everybody</button>
+  <button id="share" hidden>Copy a link to this grave</button><input id="link" aria-label="Link to this grave" readonly hidden>
+  <button id="next">Next grave</button>
+</article>
+
+<div id="live" hidden>
+  <p id="mute" hidden>Your sound is fine. It really is silent.</p>
+  <div id="candle" aria-hidden="true"><i id="wax"></i><i id="fire"></i></div>
+  <button id="poke" class="big"></button>
+  <p class="sr">Seconds left: <span id="secs"></span></p>
+</div>
+
+<dialog id="list" aria-labelledby="lh"><header><h2 id="lh">The dead</h2><button data-close>Close</button></header><ul id="dead"></ul></dialog>
+
+<dialog id="bury" aria-labelledby="bh"><header><h2 id="bh">Bury an idea</h2><button data-close>Close</button></header>
+  <form id="buryForm" novalidate>
+    <label for="ideaName">What was it called?</label>
+    <input id="ideaName" maxlength="40" autocomplete="off" placeholder="Trousers with a kitchen">
+    <p id="buryErr" role="alert"></p>
+    <fieldset><legend>How did it die?</legend><div id="causes"></div></fieldset>
+    <label for="lastWords">Its last words</label>
+    <input id="lastWords" maxlength="80" autocomplete="off" placeholder="But where do I sit?">
+    <button class="big">Lower it in</button>
+    <p class="fine">Only people with the link can see your grave.</p>
+  </form>
+</dialog>
+<script type="module" src="js/main.js" onerror="loader.fail()"></script>
+</body>
+</html>

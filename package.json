@@ -1,0 +1,16 @@
+{
+  "name": "dead-ideas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Cemetery of Abandoned Ideas, a funny 3D graveyard",
+  "license": "MIT",
+  "homepage": "https://dead-ideas.dcysetiawan.com",
+  "repository": "github:dcysetiawan/dead-ideas",
+  "type": "module",
+  "scripts": {
+    "start": "serve site --listen 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}
